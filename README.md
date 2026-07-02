@@ -15,6 +15,10 @@ The taverns & inns of Baldur's Gate are brimming with adventures for those brave
 
 ## FAQ
 
+### Q: Why release V0.9 instead of V1.0?
+
+A: Because there are more quests I plan to add before I feel the mod is ready for a V1.0 release. But all the quests currently implemented are fully complete & playable thus a nightly release seems appropriate. 
+
 ### Q: Where can I find these encounters?
 
 A: 
@@ -31,13 +35,9 @@ A: Fully Booked & Plot Twist: If you progress too far in the Gorgon's Eye guild,
 
 ## CHANGELOG
 
-### 20250902 - Nightly
+### 20260702 - Nightly
 
-* Three quests (Fully Booked, Plot Twist, Thirst Things First) can now be completed.
-
-### 20260629 - Nightly
-
-* Implementation started on Dress to Distress.
+* Four quests (Fully Booked, Plot Twist, Thirst Things First & Dress to Distress) can now be completed.
 
 ## FUTURE PLANS
 
@@ -53,9 +53,9 @@ A: Fully Booked & Plot Twist: If you progress too far in the Gorgon's Eye guild,
 
 ## CREDITS
 
-* [@kaelyn](https://github.com/szaumoor) for continued modding wisdom & (as usual) fixing my dumb item errors. 
-* The ever-wonderful [@zenblack](https://github.com/zenblack) for creating the Dwarven Mug BAM. And for teaching me the method to create my own. I hope I've done your teachings justice, sensei! <3
-* [@dark0dave](https://github.com/dark0dave) for being the silent guardian of ALL my github mods & answering my questions. :)
-* Big thanks to [@lumorus](https://www.gibberlings3.net/profile/14127-lumorus/) for bringing some item bugs & compat issues to my attention. 
+* [kaelyn](https://github.com/szaumoor) for continued modding wisdom & (as usual) fixing my dumb item errors. 
+* The ever-wonderful [zenblack](https://github.com/zenblack) for creating the Dwarven Mug BAM. And for teaching me the method to create my own. I hope I've done your teachings justice, sensei! <3
+* [dark0dave](https://github.com/dark0dave) for being the silent guardian of ALL my github mods & answering my questions. :)
+* Big thanks to [lumorus](https://www.gibberlings3.net/profile/14127-lumorus/) for bringing some item bugs & compat issues to my attention. 
 
 ![A painted map of a Forest, meant to mimic a book illustration](https://64.media.tumblr.com/23c57f8545150453fff36e450672d374/f83467379c46b182-3c/s1280x1920/87ee602c195e2a5cb520dec5111bbd161a164a16.pnj)
