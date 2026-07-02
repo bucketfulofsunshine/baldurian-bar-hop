@@ -1,0 +1,18 @@
+IF
+    True()
+THEN
+    RESPONSE #100
+        CutSceneId(Player1)
+        SetCutSceneBreakable(FALSE)
+        LeaveAreaLUAPanic("AR0119","",[613.444],S)
+        LeaveAreaLUA("AR0119","",[613.444],S)
+        ActionOverride(Player2,LeaveAreaLUA("AR0119","",[560.420],S))
+        ActionOverride(Player3,LeaveAreaLUA("AR0119","",[675.473],S))
+        ActionOverride(Player4,LeaveAreaLUA("AR0119","",[653.508],S))
+        ActionOverride(Player5,LeaveAreaLUA("AR0119","",[608.477],S))
+        ActionOverride(Player6,LeaveAreaLUA("AR0119","",[563.449],S))
+        MultiPlayerSync()
+        SmallWait(25)
+        EndCutSceneMode()
+END
+
