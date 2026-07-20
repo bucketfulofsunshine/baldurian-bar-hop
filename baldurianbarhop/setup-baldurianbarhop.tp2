@@ -1,6 +1,6 @@
 BACKUP ~baldurianbarhop/backup~
 AUTHOR ~bucketfulofsunshine~
-VERSION ~v0.9~
+VERSION ~v0.91~
 ALWAYS
     ACTION_IF !VARIABLE_IS_SET appended_states BEGIN
         APPEND ~STATE.IDS~ ~0x80101FEF CD_STATE_NOTVALID~
