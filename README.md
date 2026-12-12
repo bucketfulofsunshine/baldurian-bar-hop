@@ -1,10 +1,3 @@
-
-
-
-<p align="center">
-  <img src="https://64.media.tumblr.com/ce3bfdce99a1f25b088f458217a108bc/f83467379c46b182-cb/s640x960/63977dc692dd95f56f6e5df45c6bfbf378e16327.pnj" />
-</p>
-
 # Baldurian Bar Hop (for BGEE)
 
 A collection of tavern encounters for BGEE.
