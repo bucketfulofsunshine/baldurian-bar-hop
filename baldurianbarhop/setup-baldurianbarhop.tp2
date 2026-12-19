@@ -1,6 +1,7 @@
 BACKUP ~baldurianbarhop/backup~
 AUTHOR ~bucketfulofsunshine~
 VERSION ~v0.91~
+
 ALWAYS
     ACTION_IF !VARIABLE_IS_SET appended_states BEGIN
         APPEND ~STATE.IDS~ ~0x80101FEF CD_STATE_NOTVALID~
@@ -8,16 +9,16 @@ ALWAYS
         OUTER_SET appended_states = 1
     END
 END
+
 AUTO_TRA ~baldurianbarhop/%s~
 LANGUAGE ~English~
          ~english~
          ~baldurianbarhop/languages/english/bfbarks.tra~
-		 ~baldurianbarhop/languages/english/journal.tra~
+         ~baldurianbarhop/languages/english/journal.tra~
 
 BEGIN ~Thirst Things First~ DESIGNATED 0
-REQUIRE_PREDICATE GAME_IS ~bgee~ ~This mod requires BGEE~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ ~This mod requires BGEE or EET~
 // aka drinking with dwarves
-
 ADD_JOURNAL TITLE (@9006) @9007 @9008 USING ~%MOD_FOLDER%/languages/english/journal.tra~
 
 // dialogues
@@ -69,12 +70,18 @@ Requires:
 Weight: 8~
 
 // scripts
-EXTEND_BOTTOM ~AR0165.bcs~   ~%MOD_FOLDER%/Thirst Things First/scripts/AR0165.baf~
+ACTION_IF GAME_IS ~eet~ BEGIN
+    // AR0165 -> BG0165
+    EXTEND_BOTTOM ~BG0165.bcs~ ~%MOD_FOLDER%/Thirst Things First/scripts/AR0165.baf~
+END
+ACTION_IF GAME_IS ~bgee~ BEGIN
+    EXTEND_BOTTOM ~AR0165.bcs~ ~%MOD_FOLDER%/Thirst Things First/scripts/AR0165.baf~
+END
 COMPILE   ~%MOD_FOLDER%/Thirst Things First/scripts/BFSD1.baf~
 COMPILE   ~%MOD_FOLDER%/Thirst Things First/scripts/BFSD2.baf~
 
 BEGIN ~Dress to Distress~ DESIGNATED 10
-REQUIRE_PREDICATE GAME_IS ~bgee~ ~This mod requires BGEE~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ ~This mod requires BGEE or EET~
 // masquerade with monsters in the three kegs
 
 ADD_JOURNAL TITLE (@9009) @9010 @9011 USING ~%MOD_FOLDER%/languages/english/journal.tra~
@@ -84,7 +91,13 @@ COPY ~%MOD_FOLDER%/Dress to Distress/areas~ ~override~
 
 //scripts
 EXTEND_BOTTOM ~BFKEG.bcs~    ~%MOD_FOLDER%/Dress to Distress/scripts/BFKEG.baf~
-EXTEND_BOTTOM ~AR0119.bcs~   ~%MOD_FOLDER%/Dress to Distress/scripts/AR0119.baf~
+ACTION_IF GAME_IS ~eet~ BEGIN
+    // AR0119->BG0119
+    EXTEND_BOTTOM ~BG0119.bcs~ ~%MOD_FOLDER%/Dress to Distress/scripts/AR0119.baf~
+END
+ACTION_IF GAME_IS ~bgee~ BEGIN
+    EXTEND_BOTTOM ~AR0119.bcs~ ~%MOD_FOLDER%/Dress to Distress/scripts/AR0119.baf~
+END
 COMPILE ~%MOD_FOLDER%/Dress to Distress/scripts/BFGAXE.baf~
 COMPILE ~%MOD_FOLDER%/Dress to Distress/scripts/BFGARC.baf~
 COMPILE ~%MOD_FOLDER%/Dress to Distress/scripts/BFILLI.baf~
@@ -149,7 +162,7 @@ Equipped abilities:
 Weight: 3~
 
 BEGIN ~Fully Booked & Plot Twist~ DESIGNATED 20
-REQUIRE_PREDICATE GAME_IS ~bgee~ ~This mod requires BGEE~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ ~This mod requires BGEE or EET~
 // book delivery to beregost & getting stuck inside said book
 
 ADD_JOURNAL TITLE (@9000) @9001 @9002 USING ~%MOD_FOLDER%/languages/english/journal.tra~
@@ -185,10 +198,19 @@ SAY NAME1 ~Fairy Dragon~
 SAY NAME2 ~Fairy Dragon~
 
 // scripts
-EXTEND_BOTTOM ~AR2616.bcs~   ~%MOD_FOLDER%/Fully Booked/scripts/AR2616.baf~
-EXTEND_BOTTOM ~AR3300.bcs~   ~%MOD_FOLDER%/Fully Booked/scripts/AR3300.baf~
-EXTEND_BOTTOM ~AR3320.bcs~   ~%MOD_FOLDER%/Fully Booked/scripts/AR3320.baf~
-EXTEND_BOTTOM ~BFFORE.bcs~    ~%MOD_FOLDER%/Fully Booked/scripts/BFFORE.baf~
+ACTION_IF GAME_IS ~eet~ BEGIN
+    // AR2616 -> BG2616
+    EXTEND_BOTTOM ~BG2616.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR2616.baf~
+    // AR3300 -> BG3300
+    EXTEND_BOTTOM ~BG3300.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR3300.baf~
+    // AR3320 -> BG3320
+    EXTEND_BOTTOM ~BG3320.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR3320.baf~
+END
+ACTION_IF GAME_IS ~bgee~ BEGIN
+    EXTEND_BOTTOM ~AR2616.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR2616.baf~
+    EXTEND_BOTTOM ~AR3300.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR3300.baf~
+    EXTEND_BOTTOM ~AR3320.bcs~ ~%MOD_FOLDER%/Fully Booked/scripts/AR3320.baf~
+END
 COMPILE ~%MOD_FOLDER%/Fully Booked/scripts/BFSCR.baf~
 COMPILE ~%MOD_FOLDER%/Fully Booked/scripts/BFSCR2.baf~
 
@@ -246,5 +268,3 @@ Weight: 4~
 // BEGIN ~Mice to Meet You~ DESIGNATED 40
 // REQUIRE_PREDICATE GAME_IS ~bgee~ ~This mod requires BGEE~
 // deal with the rats & mice in the cellar
-
-
